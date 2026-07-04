@@ -8,6 +8,7 @@ import 'package:pocketvault/core/utils/format_utils.dart';
 import 'package:pocketvault/features/auth/data/auth_repository.dart';
 import 'package:pocketvault/features/settings/data/settings_service.dart';
 import 'package:pocketvault/features/document/providers/document_providers.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -207,12 +208,6 @@ class SettingsScreen extends ConsumerWidget {
               ),
               const Divider(height: 1, indent: 56),
               ListTile(
-                leading: const Icon(Icons.business_outlined),
-                title: const Text('Developer'),
-                subtitle: const Text('PaperNest'),
-              ),
-              const Divider(height: 1, indent: 56),
-              ListTile(
                 leading: const Icon(Icons.privacy_tip_outlined),
                 title: const Text('Privacy Policy'),
                 trailing: const Icon(Icons.open_in_new, size: 16),
@@ -224,6 +219,115 @@ class SettingsScreen extends ConsumerWidget {
                 title: const Text('Open Source Licenses'),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => showLicensePage(context: context),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 12),
+
+          // ── Developer ─────────────────────────────────────────────────
+          _SectionCard(
+            title: 'Developer',
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 52,
+                      height: 52,
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: [
+                            Theme.of(context).colorScheme.primary,
+                            Theme.of(context).colorScheme.tertiary,
+                          ],
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          'N',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'nithu-only',
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          'Developer & Designer',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurface
+                                .withValues(alpha: 0.5),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+              const Divider(height: 1, indent: 16, endIndent: 16),
+              ListTile(
+                leading: Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1a1a2e).withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.code, size: 20),
+                ),
+                title: const Text('GitHub'),
+                subtitle: const Text('github.com/nithu-only'),
+                trailing: const Icon(Icons.open_in_new, size: 16),
+                onTap: () => launchUrl(
+                  Uri.parse('https://github.com/nithu-only'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              const Divider(height: 1, indent: 56),
+              ListTile(
+                leading: Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(
+                      colors: [Color(0xFFf09433), Color(0xFFe6683c),
+                               Color(0xFFdc2743), Color(0xFFcc2366)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(Icons.camera_alt_outlined,
+                      size: 20, color: Colors.white),
+                ),
+                title: const Text('Instagram'),
+                subtitle: const Text('@nithu-only'),
+                trailing: const Icon(Icons.open_in_new, size: 16),
+                onTap: () => launchUrl(
+                  Uri.parse('https://www.instagram.com/nithu-only'),
+                  mode: LaunchMode.externalApplication,
+                ),
               ),
             ],
           ),
