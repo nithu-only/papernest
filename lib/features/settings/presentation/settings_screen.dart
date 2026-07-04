@@ -230,12 +230,12 @@ class SettingsScreen extends ConsumerWidget {
             title: 'Developer',
             children: [
               Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                child: Column(
                   children: [
                     Container(
-                      width: 52,
-                      height: 52,
+                      width: 64,
+                      height: 64,
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           colors: [
@@ -245,88 +245,76 @@ class SettingsScreen extends ConsumerWidget {
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ),
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(20),
                       ),
                       child: const Center(
                         child: Text(
                           'N',
                           style: TextStyle(
                             color: Colors.white,
-                            fontSize: 24,
+                            fontSize: 28,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 14),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Nithinkumar M',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Developer & Designer',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: Theme.of(context)
+                            .colorScheme
+                            .onSurface
+                            .withValues(alpha: 0.5),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text(
-                          'nithu-only',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
+                        // GitHub
+                        _SocialButton(
+                          onTap: () => launchUrl(
+                            Uri.parse('https://github.com/nithu-only'),
+                            mode: LaunchMode.externalApplication,
                           ),
+                          color: const Color(0xFF181717),
+                          child: const Icon(Icons.code,
+                              color: Colors.white, size: 22),
                         ),
-                        const SizedBox(height: 2),
-                        Text(
-                          'Developer & Designer',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Theme.of(context)
-                                .colorScheme
-                                .onSurface
-                                .withValues(alpha: 0.5),
+                        const SizedBox(width: 16),
+                        // Instagram
+                        _SocialButton(
+                          onTap: () => launchUrl(
+                            Uri.parse(
+                                'https://www.instagram.com/nithu-only'),
+                            mode: LaunchMode.externalApplication,
                           ),
+                          gradient: const LinearGradient(
+                            colors: [
+                              Color(0xFFf09433),
+                              Color(0xFFe6683c),
+                              Color(0xFFdc2743),
+                              Color(0xFFcc2366),
+                            ],
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                          ),
+                          child: const Icon(Icons.camera_alt_outlined,
+                              color: Colors.white, size: 22),
                         ),
                       ],
                     ),
                   ],
-                ),
-              ),
-              const Divider(height: 1, indent: 16, endIndent: 16),
-              ListTile(
-                leading: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF1a1a2e).withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.code, size: 20),
-                ),
-                title: const Text('GitHub'),
-                subtitle: const Text('github.com/nithu-only'),
-                trailing: const Icon(Icons.open_in_new, size: 16),
-                onTap: () => launchUrl(
-                  Uri.parse('https://github.com/nithu-only'),
-                  mode: LaunchMode.externalApplication,
-                ),
-              ),
-              const Divider(height: 1, indent: 56),
-              ListTile(
-                leading: Container(
-                  width: 36,
-                  height: 36,
-                  decoration: BoxDecoration(
-                    gradient: const LinearGradient(
-                      colors: [Color(0xFFf09433), Color(0xFFe6683c),
-                               Color(0xFFdc2743), Color(0xFFcc2366)],
-                      begin: Alignment.topLeft,
-                      end: Alignment.bottomRight,
-                    ),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: const Icon(Icons.camera_alt_outlined,
-                      size: 20, color: Colors.white),
-                ),
-                title: const Text('Instagram'),
-                subtitle: const Text('@nithu-only'),
-                trailing: const Icon(Icons.open_in_new, size: 16),
-                onTap: () => launchUrl(
-                  Uri.parse('https://www.instagram.com/nithu-only'),
-                  mode: LaunchMode.externalApplication,
                 ),
               ),
             ],
@@ -455,6 +443,37 @@ class SettingsScreen extends ConsumerWidget {
             ),
           const SizedBox(height: 16),
         ],
+      ),
+    );
+  }
+}
+
+class _SocialButton extends StatelessWidget {
+  final VoidCallback onTap;
+  final Widget child;
+  final Color? color;
+  final Gradient? gradient;
+
+  const _SocialButton({
+    required this.onTap,
+    required this.child,
+    this.color,
+    this.gradient,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        width: 48,
+        height: 48,
+        decoration: BoxDecoration(
+          color: color,
+          gradient: gradient,
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Center(child: child),
       ),
     );
   }
