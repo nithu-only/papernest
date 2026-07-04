@@ -1,0 +1,87 @@
+name: pocketvault
+description: PaperNest — a secure offline document vault for storing and organizing your important documents.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # State Management
+  flutter_riverpod: ^2.5.0
+  riverpod_annotation: ^2.3.0
+
+  # Navigation
+  go_router: ^14.2.0
+
+  # Local Database
+  isar: ^3.1.0
+  isar_flutter_libs: ^3.1.0
+
+  # File & Storage
+  path_provider: ^2.1.2
+  path: ^1.9.0
+  shared_preferences: ^2.2.3
+
+  # Camera & Image
+  image_picker: ^1.0.7
+  image: ^4.1.6
+
+  # Authentication & Security
+  local_auth: ^2.1.8
+  flutter_secure_storage: ^9.0.0
+  encrypt: ^5.0.3
+  pointycastle: ^3.7.0
+
+  # Notifications
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.4
+
+  # Permissions
+  permission_handler: ^11.3.0
+
+  # OCR & ML
+  google_mlkit_text_recognition: ^0.15.0
+
+  # PDF & Document Rendering
+  pdfx: ^2.0.2
+  pdf: ^3.10.8
+
+  # UI & Animations
+  flutter_svg: ^2.0.9
+  shimmer: ^3.0.0
+  confetti: ^0.7.0
+
+  # Icons & Utilities
+  intl: ^0.20.0
+  uuid: ^4.2.0
+
+  # File Compression
+  archive: ^3.4.10
+
+  # Connectivity (for future cloud sync)
+  connectivity_plus: ^5.0.2
+
+  # App Utilities
+  url_launcher: ^6.2.6
+  share_plus: ^8.0.3
+  open_file: ^3.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  build_runner: ^2.4.9
+  isar_generator: ^3.1.0
+  riverpod_generator: ^2.3.9
+  custom_lint: ^0.6.4
+
+flutter:
+  uses-material-design: true
+
