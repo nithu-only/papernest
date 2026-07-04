@@ -4,6 +4,28 @@ A local-first, privacy-focused personal document vault for Android. Store, organ
 
 ---
 
+## Download
+
+<p align="center">
+  <a href="https://github.com/nithu-only/papernest/releases/download/v1.0.0/PaperNest-v1.0.0.apk">
+    <img src="https://img.shields.io/badge/Download-PaperNest%20v1.0.0-blue?style=for-the-badge&logo=android&logoColor=white" alt="Download APK"/>
+  </a>
+</p>
+
+> **Direct APK download** — [PaperNest-v1.0.0.apk](https://github.com/nithu-only/papernest/releases/download/v1.0.0/PaperNest-v1.0.0.apk) (~44.7 MB)
+>
+> All releases → [github.com/nithu-only/papernest/releases](https://github.com/nithu-only/papernest/releases)
+
+### How to Install
+1. Tap the download button above on your Android phone
+2. Once downloaded, open the APK file
+3. If prompted, go to **Settings → Install unknown apps** and allow your browser
+4. Tap **Install** and open PaperNest
+
+**Requires Android 7.0 (API 24) or higher.**
+
+---
+
 ## Features
 
 ### Document Management
@@ -69,7 +91,7 @@ A local-first, privacy-focused personal document vault for Android. Store, organ
 
 | Property | Value |
 |---|---|
-| Minimum SDK | Android 5.0 (API 21) |
+| Minimum SDK | Android 7.0 (API 24) |
 | Target SDK | Android 15 (API 35) |
 | Compile SDK | Android 16 (API 36) |
 | NDK | 28.2.13676358 |
@@ -96,7 +118,7 @@ A local-first, privacy-focused personal document vault for Android. Store, organ
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/your-username/papernest.git
+git clone https://github.com/nithu-only/papernest.git
 cd papernest
 ```
 
@@ -228,7 +250,7 @@ lib/
 |---|---|
 | 16 KB page-size warning on Android 16 | Caused by older native libraries (Isar 3.x, ML Kit). App functions normally. Will be resolved when library authors release 16 KB-aligned builds. |
 | Windows Developer Mode required | Flutter on Windows needs symlink support for plugin linking. Enable at `start ms-settings:developers`. |
-| Isar 3.x is not namespace-compatible with AGP 8.1+ out of the box | The cached `isar_flutter_libs` build.gradle has been patched with a namespace declaration. Re-run `flutter pub cache repair` only if you reset the pub cache. |
+| Isar 3.x namespace patch required | The cached `isar_flutter_libs` build.gradle must have a namespace declaration added manually. See build setup notes. |
 
 ---
 
@@ -243,6 +265,20 @@ lib/
 | `POST_NOTIFICATIONS` | Expiry reminders |
 | `SCHEDULE_EXACT_ALARM` | Precise notification scheduling |
 | `VIBRATE` | Lock screen feedback |
+
+---
+
+## Developer
+
+<p>
+  <a href="https://github.com/nithu-only">
+    <img src="https://img.shields.io/badge/GitHub-nithu--only-181717?style=flat-square&logo=github" alt="GitHub"/>
+  </a>
+  &nbsp;
+  <a href="https://www.instagram.com/nithu-only">
+    <img src="https://img.shields.io/badge/Instagram-nithu--only-E4405F?style=flat-square&logo=instagram&logoColor=white" alt="Instagram"/>
+  </a>
+</p>
 
 ---
 
